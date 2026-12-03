@@ -3,3 +3,4 @@ __pycache__/
 .ipynb_checkpoints/
 data/my_data1.db
 *.pyc
+presentation/template.pptx

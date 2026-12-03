@@ -17,7 +17,8 @@ launch, which helps a competitor bid against SpaceX.
 | 7 | [Predictive analysis](notebooks/07_predictive_analysis.ipynb) | Logistic regression, SVM, decision tree, KNN with GridSearchCV |
 | — | [Plotly Dash app](dash/spacex_dash_app.py) | Site dropdown, success pie chart, payload range slider and scatter |
 
-The presentation is in [`presentation/`](presentation/).
+The presentation: [PDF](presentation/capstone.pdf) · [PowerPoint](presentation/capstone.pptx). It is generated from the course
+template by `tools/build_deck.py` (put the template at `presentation/template.pptx`) and exported with `tools/export_pdf.ps1`.
 
 ## Results in one line
 

@@ -34,16 +34,19 @@ def dash(page):
     page.goto("http://127.0.0.1:8050")
     page.wait_for_selector("#success-pie-chart .main-svg")
     page.wait_for_timeout(2000)
-    page.screenshot(path=str(IMG / "dash_all_sites.png"), full_page=True)
+    page.screenshot(path=str(IMG / "dash_full_page.png"), full_page=True)
 
-    def choose(site):
-        page.click("#site-dropdown")
-        page.keyboard.type(site)
-        page.keyboard.press("Enter")
-        page.wait_for_timeout(2500)
+    def top_section(name):
+        # Title, dropdown and pie chart together, so the selected site is visible.
+        pie = page.locator("#success-pie-chart").bounding_box()
+        page.screenshot(path=str(IMG / name), clip={"x": 0, "y": 0, "width": 1400, "height": pie["y"] + pie["height"]})
 
-    choose("KSC LC-39A")
-    page.locator("#success-pie-chart").screenshot(path=str(IMG / "dash_pie_ksc.png"))
+    top_section("dash_all_sites.png")
+    page.click("#site-dropdown")
+    page.get_by_role("option", name="KSC LC-39A").click()
+    page.mouse.move(5, 5)  # no hover tooltip in the shot
+    page.wait_for_timeout(2500)
+    top_section("dash_pie_ksc.png")
     page.goto("http://127.0.0.1:8050")
     page.wait_for_selector("#success-payload-scatter-chart .main-svg")
     page.wait_for_timeout(2000)
